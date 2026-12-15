@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>iPhone 앱 설치</title>
-  <script src="feather-download.js" defer></script>
+  <script src="signing-download.js" defer></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -78,14 +78,14 @@
       <p>458.0.0 · Regram 7.4.1 · Build 1131889781</p>
       <a class="button" id="install" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fmanifest.plist%3Fv%3D458.0.0-r7.4.1-20261214">Regram 설치 / 업데이트</a>
     </section>
-    <section aria-labelledby="feather-title">
-      <h2 id="feather-title">Feather</h2>
-      <p>2.10.1 릴리스 · iOS 16 이상</p>
-      <a class="button" id="install-feather" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Ffeather.plist%3Fv%3D2.10.1-20261216">Feather 설치</a>
-      <small><a href="https://github.com/claration/feather/releases/tag/v2.10.1">공식 릴리스 및 소스</a></small>
+    <section aria-labelledby="ryuksign-title">
+      <h2 id="ryuksign-title">RyukSign</h2>
+      <p>4.4.0</p>
+      <a class="button" id="install-ryuksign" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fryuksign.plist%3Fv%3D4.4.0-20261216">RyukSign 설치</a>
+      <small><a href="https://github.com/faroukbmiled/RyukSign/releases/tag/v4.4.0">공식 릴리스 및 소스</a></small>
       <details>
         <summary>서명 파일 다운로드</summary>
-        <p>다운로드 코드로 파일을 열고 Feather의 설정 → 인증서에서 두 파일과 P12 암호를 가져오세요.</p>
+        <p>기존 다운로드 코드로 두 파일을 받으세요. RyukSign의 설정 → 인증서에서 파일을 가져오고 P12 암호를 입력하면 됩니다.</p>
         <form id="unlock-files">
           <label for="download-code">다운로드 코드</label>
           <input id="download-code" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -93,9 +93,9 @@
         </form>
         <p id="download-status" role="status"></p>
         <div id="downloads" hidden>
-          <a id="p12-download" download="Feather_Distribution.p12">P12 다운로드</a>
-          <a id="profile-download" download="Feather_Sideload_Ad_Hoc.mobileprovision">프로비저닝 프로필 다운로드</a>
-          <label for="p12-password">Feather에 입력할 P12 암호</label>
+          <a id="p12-download" download="RyukSign_Distribution.p12">P12 다운로드</a>
+          <a id="profile-download" download="RyukSign_Sideload_Ad_Hoc.mobileprovision">프로비저닝 프로필 다운로드</a>
+          <label for="p12-password">RyukSign에 입력할 P12 암호</label>
           <input id="p12-password" type="text" readonly autocomplete="off" autocapitalize="none" spellcheck="false">
           <button class="button" id="lock-files" type="button">서명 파일 닫기</button>
         </div>
