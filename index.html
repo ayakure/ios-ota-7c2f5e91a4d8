@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Instagram Regram 설치</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>iPhone 앱 설치</title>
+  <script src="feather-download.js" defer></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -19,25 +21,47 @@
       color: #111;
     }
     main {
-      width: min(88vw, 420px);
-      padding: 32px;
+      box-sizing: border-box;
+      width: min(calc(100% - 32px), 440px);
+      margin: 24px auto;
+      padding: 24px;
       border-radius: 24px;
       background: #fff;
       box-shadow: 0 16px 48px rgb(0 0 0 / 10%);
       text-align: center;
     }
-    h1 { margin: 0 0 8px; font-size: 25px; }
-    p { margin: 8px 0 24px; color: #666; line-height: 1.55; }
-    a {
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    h2 { margin: 0; font-size: 19px; }
+    p { margin: 8px 0 14px; color: #666; line-height: 1.55; }
+    section { border-top: 1px solid #8884; margin-top: 20px; padding-top: 20px; }
+    .button {
+      box-sizing: border-box;
       display: block;
-      padding: 15px 20px;
+      width: 100%;
+      padding: 12px 16px;
       border-radius: 14px;
-      background: #0878ff;
+      border: 0;
+      background: #0866d8;
       color: #fff;
+      font: inherit;
       font-weight: 700;
       text-decoration: none;
+      cursor: pointer;
     }
-    small { display: block; margin-top: 18px; color: #888; }
+    small { display: block; margin-top: 8px; color: #666; }
+    details { margin-top: 16px; text-align: left; }
+    summary { cursor: pointer; font-weight: 600; }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 6px 0 10px;
+      padding: 10px;
+      border: 1px solid #888;
+      border-radius: 8px;
+      font: inherit;
+    }
+    #downloads a { display: block; margin: 10px 0; }
+    #download-status:empty { display: none; }
     @media (prefers-color-scheme: dark) {
       body { background: #111114; color: #f5f5f7; }
       main { background: #1c1c1e; box-shadow: none; }
@@ -47,16 +71,36 @@
 </head>
 <body>
   <main>
-    <h1>Instagram Regram</h1>
-    <p>등록된 iPhone에서 설치하거나 기존 앱을 업데이트합니다.</p>
-    <a id="install" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fmanifest.plist%3Fv%3D458.0.0-r7.4.1-20261214">설치 / 업데이트</a>
-    <small>458.0.0 · Regram 7.4.1 · Build 1131889781</small>
+    <h1>iPhone 앱 설치</h1>
+    <p>등록된 기기에서 Safari로 열어 설치하세요.</p>
+    <section aria-labelledby="regram-title">
+      <h2 id="regram-title">Instagram Regram</h2>
+      <p>458.0.0 · Regram 7.4.1 · Build 1131889781</p>
+      <a class="button" id="install" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fmanifest.plist%3Fv%3D458.0.0-r7.4.1-20261214">Regram 설치 / 업데이트</a>
+    </section>
+    <section aria-labelledby="feather-title">
+      <h2 id="feather-title">Feather</h2>
+      <p>2.10.1 릴리스 · iOS 16 이상</p>
+      <a class="button" id="install-feather" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Ffeather.plist%3Fv%3D2.10.1-20261216">Feather 설치</a>
+      <small><a href="https://github.com/claration/feather/releases/tag/v2.10.1">공식 릴리스 및 소스</a></small>
+      <details>
+        <summary>서명 파일 다운로드</summary>
+        <p>다운로드 코드로 파일을 열고 Feather의 설정 → 인증서에서 두 파일과 P12 암호를 가져오세요.</p>
+        <form id="unlock-files">
+          <label for="download-code">다운로드 코드</label>
+          <input id="download-code" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false">
+          <button class="button" type="submit">서명 파일 열기</button>
+        </form>
+        <p id="download-status" role="status"></p>
+        <div id="downloads" hidden>
+          <a id="p12-download" download="Feather_Distribution.p12">P12 다운로드</a>
+          <a id="profile-download" download="Feather_Sideload_Ad_Hoc.mobileprovision">프로비저닝 프로필 다운로드</a>
+          <label for="p12-password">Feather에 입력할 P12 암호</label>
+          <input id="p12-password" type="text" readonly autocomplete="off" autocapitalize="none" spellcheck="false">
+          <button class="button" id="lock-files" type="button">서명 파일 닫기</button>
+        </div>
+      </details>
+    </section>
   </main>
-  <script>
-    const installURL = document.getElementById("install").href;
-    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-      window.setTimeout(() => window.location.assign(installURL), 350);
-    }
-  </script>
 </body>
 </html>
