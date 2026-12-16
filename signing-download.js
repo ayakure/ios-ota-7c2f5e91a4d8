@@ -42,7 +42,7 @@ form.addEventListener("submit", async (event) => {
   }
   unlockButton.disabled = true;
   try {
-    const response = await fetch("signing-files-20261216.json");
+    const response = await fetch("signing-files-20261216-air9.json");
     if (!response.ok) throw new Error("Unable to load signing files");
     const encrypted = await response.json();
     const key = await crypto.subtle.importKey("raw", fromBase64(value), "AES-GCM", false, ["decrypt"]);
