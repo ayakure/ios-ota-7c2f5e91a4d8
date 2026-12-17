@@ -5,7 +5,12 @@ const code = document.getElementById("download-code");
 const statusText = document.getElementById("download-status");
 const downloads = document.getElementById("downloads");
 const password = document.getElementById("p12-password");
-const p12Link = document.getElementById("p12-download");
+const signingLinks = {
+  p12: document.getElementById("p12-download"),
+  generalProfile: document.getElementById("general-profile-download"),
+  ryuksignProfile: document.getElementById("ryuksign-profile-download"),
+  vpnProfile: document.getElementById("vpn-profile-download"),
+};
 const unlockButton = form.querySelector("button");
 
 function fromBase64(value) {
@@ -13,9 +18,11 @@ function fromBase64(value) {
 }
 
 function lockFiles() {
-  const url = p12Link.getAttribute("href");
-  if (url) URL.revokeObjectURL(url);
-  p12Link.removeAttribute("href");
+  for (const link of Object.values(signingLinks)) {
+    const url = link.getAttribute("href");
+    if (url) URL.revokeObjectURL(url);
+    link.removeAttribute("href");
+  }
   password.value = "";
   downloads.hidden = true;
 }
@@ -39,7 +46,7 @@ form.addEventListener("submit", async (event) => {
   }
   unlockButton.disabled = true;
   try {
-    const response = await fetch("signing-files-20261217-p12.json");
+    const response = await fetch("signing-files-20261217-profiles.json");
     if (!response.ok) throw new Error("Unable to load signing files");
     const encrypted = await response.json();
     const key = await crypto.subtle.importKey("raw", fromBase64(value), "AES-GCM", false, ["decrypt"]);
@@ -47,10 +54,14 @@ form.addEventListener("submit", async (event) => {
       { name: "AES-GCM", iv: fromBase64(encrypted.iv) }, key, fromBase64(encrypted.data)
     );
     const files = JSON.parse(new TextDecoder().decode(bytes));
-    p12Link.href = URL.createObjectURL(new Blob([fromBase64(files.p12)], { type: "application/octet-stream" }));
+    for (const [name, link] of Object.entries(signingLinks)) {
+      const contents = fromBase64(files[name]);
+      if (contents.length === 0) throw new Error("Missing signing file");
+      link.href = URL.createObjectURL(new Blob([contents], { type: "application/octet-stream" }));
+    }
     password.value = files.password;
     downloads.hidden = false;
-    statusText.textContent = "P12를 다운로드할 수 있습니다.";
+    statusText.textContent = "서명 파일을 다운로드할 수 있습니다.";
   } catch (error) {
     lockFiles();
     statusText.textContent = error.name === "OperationError"

@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>iPhone 앱 설치</title>
-  <script src="signing-download.js?v=20261217-p12" defer></script>
+  <script src="signing-download.js?v=20261217-profiles" defer></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -81,11 +81,11 @@
     <section aria-labelledby="ryuksign-title">
       <h2 id="ryuksign-title">RyukSign</h2>
       <p>4.5.0</p>
-      <a class="button" id="install-ryuksign" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fryuksign.plist%3Fv%3D4.5.0-20261217-extended">RyukSign 설치 / 업데이트</a>
+      <a class="button" id="install-ryuksign" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fryuksign.plist%3Fv%3D4.5.0-20261218-push">RyukSign 설치 / 업데이트</a>
       <small><a href="https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0">공식 릴리스 및 소스</a></small>
       <details>
         <summary>서명 파일 다운로드</summary>
-        <p>기존 다운로드 코드로 P12와 암호를 확인하세요. RyukSign에서 서명하려면 대상 앱에 맞는 프로비저닝 프로필도 필요합니다.</p>
+        <p>기존 다운로드 코드로 공통 P12와 필요한 프로필을 받으세요. 모든 프로필에 같은 P12와 암호를 사용합니다.</p>
         <form id="unlock-files">
           <label for="download-code">다운로드 코드</label>
           <input id="download-code" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -94,6 +94,11 @@
         <p id="download-status" role="status"></p>
         <div id="downloads" hidden>
           <a id="p12-download" download="RyukSign_Distribution.p12">P12 다운로드</a>
+          <a id="general-profile-download" download="Kurea_General_Sideload_Ad_Hoc.mobileprovision">범용 와일드카드 프로필</a>
+          <small>여러 앱 ID를 지원합니다. 원격 푸시는 앱별 프로필이 필요합니다.</small>
+          <a id="ryuksign-profile-download" download="Kurea_RyukSign_Push_Ad_Hoc.mobileprovision">RyukSign 전용 Push 프로필</a>
+          <a id="vpn-profile-download" download="Kurea_VPN_Ad_Hoc.mobileprovision">VPN 프로필</a>
+          <small>Personal VPN과 Network Extensions를 허용합니다. 적용 앱 ID는 <code>com.ayanokouji.kurea.vpn</code>입니다.</small>
           <label for="p12-password">RyukSign에 입력할 P12 암호</label>
           <input id="p12-password" type="text" readonly autocomplete="off" autocapitalize="none" spellcheck="false">
           <button class="button" id="lock-files" type="button">서명 파일 닫기</button>
