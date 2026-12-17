@@ -6,7 +6,6 @@ const statusText = document.getElementById("download-status");
 const downloads = document.getElementById("downloads");
 const password = document.getElementById("p12-password");
 const p12Link = document.getElementById("p12-download");
-const profileLink = document.getElementById("profile-download");
 const unlockButton = form.querySelector("button");
 
 function fromBase64(value) {
@@ -14,11 +13,9 @@ function fromBase64(value) {
 }
 
 function lockFiles() {
-  for (const link of [p12Link, profileLink]) {
-    const url = link.getAttribute("href");
-    if (url) URL.revokeObjectURL(url);
-    link.removeAttribute("href");
-  }
+  const url = p12Link.getAttribute("href");
+  if (url) URL.revokeObjectURL(url);
+  p12Link.removeAttribute("href");
   password.value = "";
   downloads.hidden = true;
 }
@@ -42,7 +39,7 @@ form.addEventListener("submit", async (event) => {
   }
   unlockButton.disabled = true;
   try {
-    const response = await fetch("signing-files-20261216-air9.json");
+    const response = await fetch("signing-files-20261217-p12.json");
     if (!response.ok) throw new Error("Unable to load signing files");
     const encrypted = await response.json();
     const key = await crypto.subtle.importKey("raw", fromBase64(value), "AES-GCM", false, ["decrypt"]);
@@ -51,10 +48,9 @@ form.addEventListener("submit", async (event) => {
     );
     const files = JSON.parse(new TextDecoder().decode(bytes));
     p12Link.href = URL.createObjectURL(new Blob([fromBase64(files.p12)], { type: "application/octet-stream" }));
-    profileLink.href = URL.createObjectURL(new Blob([fromBase64(files.profile)], { type: "application/octet-stream" }));
     password.value = files.password;
     downloads.hidden = false;
-    statusText.textContent = "두 파일을 각각 다운로드할 수 있습니다.";
+    statusText.textContent = "P12를 다운로드할 수 있습니다.";
   } catch (error) {
     lockFiles();
     statusText.textContent = error.name === "OperationError"
