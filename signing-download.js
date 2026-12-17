@@ -8,8 +8,6 @@ const password = document.getElementById("p12-password");
 const signingLinks = {
   p12: document.getElementById("p12-download"),
   generalProfile: document.getElementById("general-profile-download"),
-  ryuksignProfile: document.getElementById("ryuksign-profile-download"),
-  vpnProfile: document.getElementById("vpn-profile-download"),
 };
 const unlockButton = form.querySelector("button");
 
@@ -46,7 +44,7 @@ form.addEventListener("submit", async (event) => {
   }
   unlockButton.disabled = true;
   try {
-    const response = await fetch("signing-files-20261217-profiles.json");
+    const response = await fetch("signing-files-20261218-wildcard.json");
     if (!response.ok) throw new Error("Unable to load signing files");
     const encrypted = await response.json();
     const key = await crypto.subtle.importKey("raw", fromBase64(value), "AES-GCM", false, ["decrypt"]);
