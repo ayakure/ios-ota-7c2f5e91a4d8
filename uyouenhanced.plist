@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>assets</key>
+			<array>
+				<dict>
+					<key>kind</key>
+					<string>software-package</string>
+					<key>url</key>
+					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/uyouenhanced-v21.50.4-3.0.6-adhoc/uYouEnhanced_21.50.4-3.0.6_Kurea_Ad_Hoc.ipa</string>
+				</dict>
+			</array>
+			<key>metadata</key>
+			<dict>
+				<key>bundle-identifier</key>
+				<string>com.ayanokouji.kurea.uyouenhanced</string>
+				<key>bundle-version</key>
+				<string>21.50.4</string>
+				<key>kind</key>
+				<string>software</string>
+				<key>title</key>
+				<string>uYouEnhanced</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
