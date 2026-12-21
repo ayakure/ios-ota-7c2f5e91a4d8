@@ -11,7 +11,7 @@
 					<key>kind</key>
 					<string>software-package</string>
 					<key>url</key>
-					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/ytplus-v6.0.3-21.50.4-adhoc/YTPlus_v6.0.3_v21.50.4_Ad_Hoc.ipa</string>
+					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/kyt-v21.51.1-adhoc/KYT_21.51.1_Ad_Hoc.ipa</string>
 				</dict>
 			</array>
 			<key>metadata</key>
@@ -19,11 +19,11 @@
 				<key>bundle-identifier</key>
 				<string>com.google.ios.youtube</string>
 				<key>bundle-version</key>
-				<string>21.50.4</string>
+				<string>21.51.1</string>
 				<key>kind</key>
 				<string>software</string>
 				<key>title</key>
-				<string>YTPlus</string>
+				<string>KYT</string>
 			</dict>
 		</dict>
 	</array>
