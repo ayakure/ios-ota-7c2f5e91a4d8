@@ -11,13 +11,13 @@
 					<key>kind</key>
 					<string>software-package</string>
 					<key>url</key>
-					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/ytmusicultimate-v9.50.2-active-devices-development/YouTube_Music_Ultimate_9.50.2_Active_Devices_Signed.ipa</string>
+					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/ytmusicultimate-v9.50.2-kurea-bundle-development/YouTube_Music_Ultimate_9.50.2_New_Bundle_ID_Signed.ipa</string>
 				</dict>
 			</array>
 			<key>metadata</key>
 			<dict>
 				<key>bundle-identifier</key>
-				<string>com.ayanokouji.kurea.ytmusicultimate</string>
+				<string>com.kurea.ios.youtubemusic</string>
 				<key>bundle-version</key>
 				<string>9.50.2</string>
 				<key>kind</key>
