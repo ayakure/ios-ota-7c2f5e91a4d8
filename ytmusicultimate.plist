@@ -11,7 +11,7 @@
 					<key>kind</key>
 					<string>software-package</string>
 					<key>url</key>
-					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/ytmusicultimate-v9.50.2-kurea-bundle-development/YouTube_Music_Ultimate_9.50.2_New_Bundle_ID_Signed.ipa</string>
+					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/ytmusicultimate-ipad-air-20261222/YouTube_Music_Ultimate_9.50.2_iPad_Development.ipa</string>
 				</dict>
 			</array>
 			<key>metadata</key>
@@ -19,7 +19,7 @@
 				<key>bundle-identifier</key>
 				<string>com.kurea.ios.youtubemusic</string>
 				<key>bundle-version</key>
-				<string>9.50.2</string>
+				<string>9.50.3</string>
 				<key>kind</key>
 				<string>software</string>
 				<key>title</key>
