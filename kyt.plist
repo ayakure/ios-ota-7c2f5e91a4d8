@@ -11,7 +11,7 @@
 					<key>kind</key>
 					<string>software-package</string>
 					<key>url</key>
-					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/youtube-ipad-a16-20261223-r3/YouTube_21.51.1_iPad_A16_Background_Playback_Ad_Hoc_r3.ipa</string>
+					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/youtube-21.51.1-tweaks-20261223-build-21.51.9/YouTube_21.51.1_Tweaks_Ad_Hoc_21.51.9.ipa</string>
 				</dict>
 			</array>
 			<key>metadata</key>
@@ -19,7 +19,7 @@
 				<key>bundle-identifier</key>
 				<string>com.kurea.ios.youtube</string>
 				<key>bundle-version</key>
-				<string>21.51.8</string>
+				<string>21.51.9</string>
 				<key>kind</key>
 				<string>software</string>
 				<key>title</key>
