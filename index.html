@@ -2,131 +2,65 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#111421">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>iPhone 앱 설치</title>
+  <link rel="icon" type="image/png" href="icons/deck.png">
+  <link rel="stylesheet" href="install.css?v=glass-grid">
   <script src="signing-download.js?v=20261222-code-rotation" defer></script>
-  <style>
-    :root {
-      color-scheme: light dark;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-    }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      background: #f4f4f7;
-      color: #111;
-    }
-    main {
-      box-sizing: border-box;
-      width: min(calc(100% - 32px), 440px);
-      margin: 24px auto;
-      padding: 24px;
-      border-radius: 24px;
-      background: #fff;
-      box-shadow: 0 16px 48px rgb(0 0 0 / 10%);
-      text-align: center;
-    }
-    h1 { margin: 0 0 6px; font-size: 24px; }
-    h2 { margin: 0; font-size: 19px; }
-    p { margin: 8px 0 14px; color: #666; line-height: 1.55; }
-    section { border-top: 1px solid #8884; margin-top: 20px; padding-top: 20px; }
-    .button {
-      box-sizing: border-box;
-      display: block;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 0;
-      background: #0866d8;
-      color: #fff;
-      font: inherit;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    small { display: block; margin-top: 8px; color: #666; }
-    details { margin-top: 16px; text-align: left; }
-    summary { cursor: pointer; font-weight: 600; }
-    input {
-      box-sizing: border-box;
-      width: 100%;
-      margin: 6px 0 10px;
-      padding: 10px;
-      border: 1px solid #888;
-      border-radius: 8px;
-      font: inherit;
-    }
-    #downloads a { display: block; margin: 10px 0; }
-    #download-status:empty { display: none; }
-    @media (prefers-color-scheme: dark) {
-      body { background: #111114; color: #f5f5f7; }
-      main { background: #1c1c1e; box-shadow: none; }
-      p, small { color: #aaa; }
-    }
-  </style>
 </head>
 <body>
-  <main>
-    <h1>iPhone 앱 설치</h1>
-    <p>등록된 기기에서 Safari로 열어 설치하세요.</p>
-    <section aria-labelledby="regram-title">
-      <h2 id="regram-title">Instagram Regram</h2>
-      <p>458.0.0 · Regram 7.4.1 · Build 1131889783</p>
-      <a class="button" id="install" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fmanifest.plist%3Fv%3Dregram-ipad-a16-20261223">Regram 설치 / 업데이트</a>
-      <small>이전에 별도로 설치된 Regram을 사용 중이라면 새 앱에서 로그인하고 알림을 허용하세요.</small>
-    </section>
-    <section aria-labelledby="kyt-title">
-      <h2 id="kyt-title">YouTube</h2>
-      <p>YouTube 21.51.1</p>
-      <a class="button" id="install-kyt" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fkyt.plist%3Fv%3Dyoutube-21.51.1-background-playback-label-build-21.51.10">YouTube 설치 / 업데이트</a>
-      <small>등록된 기기 전용</small>
-    </section>
-    <section aria-labelledby="ytmusicultimate-title">
-      <h2 id="ytmusicultimate-title">YouTube Music Ultimate</h2>
-      <p>9.50.2 · YTMusicUltimate 2.4.1 · AppTunnel 1.0.1</p>
-      <a class="button" id="install-ytmusicultimate" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fytmusicultimate.plist%3Fv%3Dytmusicultimate-ipad-a16-20261223">YouTube Music Ultimate 설치 / 업데이트</a>
-      <small>iOS 17 이상 · 등록된 기기 · 개발자 모드 필요</small>
-    </section>
-    <section aria-labelledby="spotify-title">
-      <h2 id="spotify-title">Spotify</h2>
-      <p>9.2.2</p>
-      <a class="button" id="install-spotify" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fspotify.plist%3Fv%3Dspotify-ipad-a16-20261223">Spotify 설치 / 업데이트</a>
-      <small>등록된 기기 · 개발자 모드 필요</small>
-    </section>
-    <section aria-labelledby="laya-title">
-      <h2 id="laya-title">Laya</h2>
-      <p>1.10.1 · YouTube Music 분할 라우팅 · 위젯 및 라이브 액티비티</p>
-      <a class="button" id="install-laya" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Flaya.plist%3Fv%3Dlaya-ipad-a16-20261223">Laya 설치 / 업데이트</a>
-      <small>iOS 17 이상 · 등록된 기기 · 개발자 모드 필요</small>
-    </section>
-    <section aria-labelledby="ryuksign-title">
-      <h2 id="ryuksign-title">RyukSign</h2>
-      <p>4.5.0</p>
-      <a class="button" id="install-ryuksign" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fryuksign.plist%3Fv%3Dryuksign-ipad-a16-20261223">RyukSign 설치 / 업데이트</a>
-      <small><a href="https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0">공식 릴리스 및 소스</a></small>
-      <details>
-        <summary>서명 파일 다운로드</summary>
-        <p>기존 다운로드 코드로 공통 P12와 범용 와일드카드 프로필을 받으세요.</p>
+  <main class="deck" aria-label="iPhone 앱 설치">
+    <nav class="keys" aria-label="앱">
+      <a class="key key--youtube" id="install-kyt" aria-label="YouTube 설치"
+         href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fkyt.plist%3Fv%3Dyoutube-21.51.1-background-playback-label-build-21.51.10">
+        <img src="icons/youtube.png" alt="" width="120" height="120" draggable="false">
+      </a>
+      <a class="key key--youtube-music" id="install-ytmusicultimate" aria-label="YouTube Music 설치"
+         href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fytmusicultimate.plist%3Fv%3Dytmusicultimate-ipad-a16-20261223">
+        <img src="icons/youtube-music.png" alt="" width="120" height="120" draggable="false">
+      </a>
+      <a class="key key--spotify" id="install-spotify" aria-label="Spotify 설치"
+         href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fspotify.plist%3Fv%3Dspotify-ipad-a16-20261223">
+        <img src="icons/spotify.png" alt="" width="120" height="120" draggable="false">
+      </a>
+      <a class="key key--laya" id="install-laya" aria-label="Laya 설치"
+         href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Flaya.plist%3Fv%3Dlaya-ipad-a16-20261223">
+        <img src="icons/laya.png" alt="" width="120" height="120" draggable="false">
+      </a>
+      <a class="key key--instagram-regram" id="install" aria-label="Instagram Regram 설치"
+         href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fmanifest.plist%3Fv%3Dregram-ipad-a16-20261223">
+        <img src="icons/instagram-regram.png" alt="" width="120" height="120" draggable="false">
+      </a>
+      <a class="key key--ryuksign" id="install-ryuksign" aria-label="RyukSign 설치"
+         href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fryuksign.plist%3Fv%3Dryuksign-ipad-a16-20261223">
+        <img src="icons/ryuksign.png" alt="" width="120" height="120" draggable="false">
+      </a>
+    </nav>
+
+    <details class="signing">
+      <summary class="signing-trigger" aria-label="서명 파일 다운로드" title="서명 파일 다운로드">
+        <span class="key-symbol" aria-hidden="true"></span>
+      </summary>
+      <div class="signing-panel">
         <form id="unlock-files">
           <label for="download-code">다운로드 코드</label>
           <input id="download-code" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false">
-          <button class="button" type="submit">서명 파일 열기</button>
+          <button class="action" type="submit">서명 파일 열기</button>
         </form>
         <p id="download-status" role="status"></p>
         <div id="downloads" hidden>
           <a id="p12-download" download="RyukSign_Distribution.p12">P12 다운로드</a>
           <a id="general-profile-download" download="Kurea_General_Sideload_Ad_Hoc.mobileprovision">범용 와일드카드 프로필</a>
-          <small>여러 앱 ID를 지원합니다. 원격 푸시는 앱별 프로필이 필요합니다.</small>
           <label for="p12-password">RyukSign에 입력할 P12 암호</label>
           <input id="p12-password" type="text" readonly autocomplete="off" autocapitalize="none" spellcheck="false">
-          <button class="button" id="lock-files" type="button">서명 파일 닫기</button>
+          <button class="action" id="lock-files" type="button">서명 파일 닫기</button>
         </div>
-      </details>
-    </section>
+        <a class="release-link" href="https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0">RyukSign 공식 릴리스</a>
+      </div>
+    </details>
   </main>
 </body>
 </html>

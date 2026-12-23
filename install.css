@@ -1,0 +1,273 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  background: #111421;
+  color: #f4f6ff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+           max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 17% -12%, #7296c66e 0%, transparent 51%),
+    radial-gradient(ellipse at 84% 31%, #5049768c 0%, transparent 48%),
+    radial-gradient(ellipse at 14% 104%, #20515478 0%, transparent 53%),
+    linear-gradient(149deg, #1a2537 0%, #141724 53%, #191522 100%);
+}
+
+.deck {
+  --shell-padding: clamp(14px, 4.5vw, 22px);
+  position: relative;
+  isolation: isolate;
+  inline-size: min(100%, clamp(23.75rem, 56vw, 28rem), max(16rem, calc((100svh - 4rem) * .68)));
+  padding: var(--shell-padding) var(--shell-padding) 10px;
+  border: 1px solid #c3d4fb38;
+  border-radius: clamp(31px, 9vw, 43px);
+  background:
+    radial-gradient(ellipse at 15% 0%, #aac8ff25, transparent 55%),
+    linear-gradient(148deg, #3b465671 0%, #151a277a 46%, #171922a8 100%);
+  box-shadow:
+    0 37px 80px -30px #04060de0,
+    0 11px 28px #080a1270,
+    inset 0 1px 1px #e5efff35,
+    inset 0 -2px 5px #02030b5c;
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
+}
+
+.deck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(114deg, #d9e9ff0a, transparent 45%, #c0a9fc0d);
+  pointer-events: none;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 16px);
+}
+
+@media (orientation: landscape) {
+  .deck {
+    inline-size: min(100%, 38rem, max(16rem, calc((100svh - 6rem) * 1.42)));
+  }
+
+  .keys {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.key {
+  --glow: 158 174 228;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  aspect-ratio: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid #b8c9eb37;
+  border-radius: 24%;
+  background:
+    radial-gradient(ellipse at 50% 103%, rgb(var(--glow) / .26), transparent 70%),
+    linear-gradient(145deg, #65738b56, #29314099 43%, #161a26f2 100%);
+  box-shadow:
+    0 5px 0 -1px #0a0e17b8,
+    0 10px 16px -7px #05060de0,
+    inset 0 1px 1px #f2f7ff44,
+    inset 0 -1px 2px #03040b60;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .18s ease-out, box-shadow .18s ease-out, border-color .18s ease-out;
+}
+
+.key::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(152deg, #ecefff22 0%, #c7dcff07 30%, transparent 50%);
+  pointer-events: none;
+}
+
+.key--youtube { --glow: 248 59 78; }
+.key--youtube-music { --glow: 255 87 104; }
+.key--spotify { --glow: 31 218 119; }
+.key--laya { --glow: 182 139 250; }
+.key--instagram-regram { --glow: 252 107 174; }
+.key--ryuksign { --glow: 129 167 250; }
+
+.key img {
+  display: block;
+  inline-size: 75%;
+  block-size: auto;
+  aspect-ratio: 1;
+  border-radius: 23%;
+  box-shadow: 0 6px 16px -6px #000a, 0 0 0 1px #ffffff1f;
+  user-select: none;
+  pointer-events: none;
+}
+
+.key:focus-visible, .signing-trigger:focus-visible, .action:focus-visible,
+.signing-panel a:focus-visible, .signing-panel input:focus-visible {
+  outline: 2px solid #d4e4ff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .key:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--glow) / .57);
+    box-shadow:
+      0 6px 0 -1px #090c17b8,
+      0 13px 18px -8px #03040bc4,
+      inset 0 1px 2px #f2f7ff55;
+  }
+}
+
+.key:active {
+  transform: translateY(2px) scale(.977);
+  box-shadow: 0 1px 2px #060811ae, inset 0 1px 3px #03040c73;
+}
+
+.signing {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 9px;
+}
+
+.signing-trigger {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-inline-end: -2px;
+  list-style: none;
+  border-radius: 50%;
+  color: #d7e2fb9e;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.signing-trigger::-webkit-details-marker { display: none; }
+
+.signing-trigger:hover, .signing[open] .signing-trigger {
+  color: #eef3ff;
+  background: #b6c8fa16;
+}
+
+.key-symbol {
+  position: relative;
+  inline-size: 18px;
+  block-size: 10px;
+  transform: rotate(-42deg);
+}
+
+.key-symbol::before, .key-symbol::after {
+  content: "";
+  position: absolute;
+}
+
+.key-symbol::before {
+  inset: 0 auto 0 0;
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.key-symbol::after {
+  inset: 4px 0 auto 9px;
+  block-size: 5px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 78% 100%, 78% 32%, 55% 32%, 55% 100%, 33% 100%, 33% 32%, 0 32%);
+}
+
+.signing-panel {
+  position: absolute;
+  inset: auto 0 calc(100% + 5px) auto;
+  z-index: 2;
+  inline-size: min(19rem, calc(100vw - 68px));
+  max-block-size: calc(100svh - 108px);
+  overflow-y: auto;
+  padding: 17px;
+  border: 1px solid #b8c9ff4a;
+  border-radius: 22px;
+  background: #212837f5;
+  box-shadow: 0 16px 38px #070a14aa, inset 0 1px 0 #ffffff29;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  font-size: 14px;
+}
+
+.signing-panel form {
+  display: grid;
+  gap: 9px;
+}
+
+.signing-panel input, .action {
+  min-block-size: 42px;
+  inline-size: 100%;
+  border: 1px solid #c7d6ff37;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: inherit;
+  font: inherit;
+}
+
+.signing-panel input {
+  background: #101521;
+  font-size: 16px;
+}
+
+.action {
+  background: #455b87;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.action:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.signing-panel a {
+  display: block;
+  margin-block: 10px;
+  color: #c9dcff;
+  text-underline-offset: 3px;
+}
+
+.signing-panel .release-link {
+  margin-block: 13px 0;
+  font-size: 13px;
+}
+
+#download-status:empty { display: none; }
+
+@media (orientation: landscape) and (max-height: 30rem) {
+  .deck {
+    --shell-padding: clamp(10px, 3vh, 15px);
+    padding-block-end: 5px;
+    border-radius: 27px;
+  }
+
+  .keys { gap: clamp(8px, 2.6vh, 12px); }
+  .signing { margin-block-start: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key { transition: none; }
+}
