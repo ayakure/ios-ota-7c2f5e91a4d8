@@ -9,7 +9,7 @@
   <title>iPhone 앱 설치</title>
   <link rel="icon" type="image/png" href="icons/deck.png">
   <link rel="stylesheet" href="install.css?v=glass-grid">
-  <script src="signing-download.js?v=20261222-code-rotation" defer></script>
+  <script src="signing-download.js?v=ryuksign-v4.8.0-adhoc" defer></script>
 </head>
 <body>
   <main class="deck" aria-label="iPhone 앱 설치">
@@ -34,8 +34,8 @@
          href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fmanifest.plist%3Fv%3Dregram-ipad-a16-20261223">
         <img src="icons/instagram-regram.png?v=original-1024" alt="" width="1024" height="1024" draggable="false">
       </a>
-      <a class="key key--ryuksign" id="install-ryuksign" aria-label="RyukSign 설치"
-         href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fryuksign.plist%3Fv%3Dryuksign-ipad-a16-20261223">
+      <a class="key key--ryuksign" id="install-ryuksign" aria-label="RyukSign 4.8.0 설치"
+         href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fayakure.github.io%2Fios-ota-7c2f5e91a4d8%2Fryuksign.plist%3Fv%3Dryuksign-v4.8.0-adhoc">
         <img src="icons/ryuksign.png?v=original-1024" alt="" width="1024" height="1024" draggable="false">
       </a>
     </nav>
@@ -53,12 +53,12 @@
         <p id="download-status" role="status"></p>
         <div id="downloads" hidden>
           <a id="p12-download" download="RyukSign_Distribution.p12">P12 다운로드</a>
-          <a id="general-profile-download" download="Kurea_General_Sideload_Ad_Hoc.mobileprovision">범용 와일드카드 프로필</a>
+          <a id="general-profile-download" download="Kurea_YouTube_Ad_Hoc_Active.mobileprovision">범용 와일드카드 프로필</a>
           <label for="p12-password">RyukSign에 입력할 P12 암호</label>
           <input id="p12-password" type="text" readonly autocomplete="off" autocapitalize="none" spellcheck="false">
           <button class="action" id="lock-files" type="button">서명 파일 닫기</button>
         </div>
-        <a class="release-link" href="https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0">RyukSign 공식 릴리스</a>
+        <a class="release-link" href="https://github.com/faroukbmiled/RyukSign/releases/tag/v4.8.0">RyukSign 공식 릴리스</a>
       </div>
     </details>
   </main>
