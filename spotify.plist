@@ -11,7 +11,7 @@
 					<key>kind</key>
 					<string>software-package</string>
 					<key>url</key>
-					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/spotify-ipad-a16-20261223/Spotify_9.2.2_920202589_Development_Resigned.ipa</string>
+					<string>https://github.com/ayakure/ios-ota-7c2f5e91a4d8/releases/download/spotify-ipad-a16-20261223/spotify-9.2.10-921003040-upstream-920357316-linux-774ff33414b5.ipa</string>
 				</dict>
 			</array>
 			<key>metadata</key>
@@ -19,7 +19,7 @@
 				<key>bundle-identifier</key>
 				<string>com.spotikurea.client</string>
 				<key>bundle-version</key>
-				<string>920202589</string>
+				<string>921003040</string>
 				<key>kind</key>
 				<string>software</string>
 				<key>title</key>
